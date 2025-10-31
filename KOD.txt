@@ -1,0 +1,46 @@
+create database bakkal
+go
+use bakkal;
+go
+create table musteri(
+musteri_number int primary key,
+musteri_name nvarchar(20),
+adress nvarchar(30));
+create table urun(
+ürün_id int primary key,
+ürün_adi nvarchar(30),
+ürün_gelis_tarihi datetime,
+ürün_satis_tarihi datetime);
+create table tedarikci(
+tedarik_id int primary key,
+tedarikci_adi nvarchar(30),
+tedarik_edilen_mal nvarchar(50));
+
+insert into musteri(musteri_number,musteri_name)values(2,'ali')
+insert into musteri(musteri_number,musteri_name)values(3,'sevval')
+insert into musteri(musteri_number,musteri_name)values(4,'ceren')
+insert into musteri(musteri_number,musteri_name)values(5,'benan')
+insert into musteri(musteri_number,musteri_name)values(6,'irem')
+
+create table borc(
+borc_id int primary key,
+musteri_id int,
+borc_miktari int);
+
+insert into borc(borc_id,musteri_id,borc_miktari)values(5,4,200)
+insert into borc(borc_id,musteri_id,borc_miktari)values(6,5,400)
+insert into borc(borc_id,musteri_id,borc_miktari)values(7,6,600)
+
+alter table musteri
+alter column musteri_tel int
+
+select * from musteri
+where(musteri_name='irem')
+
+select * from borc where(musteri_id=4)
+
+update borc set borc_miktari=18000
+where borc_id=5
+
+select borc_miktari from borc
+where borc_id=5
